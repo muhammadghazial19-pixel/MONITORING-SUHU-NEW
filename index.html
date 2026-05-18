@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONITORING TEMPERATURE</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Effect -->
+  <div class="bg-animation"></div>
+
+  <div class="container">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="brand">
+        <h1 class="logo">TEMPERATURE MONITORING PLATFORM</h1>
+        <p class="subtitle">
+          Design by : Muhammad ghazi alghazali
+        </p>
+      </div>
+
+      <div class="live-pill">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero glass">
+      <div class="hero-left">
+        <p class="label">Wilayah Utama</p>
+        <h2 class="main-temp" id="mainTemp">29.8°C</h2>
+        <p class="main-location">📍 Sigli, Pidie, Aceh</p>
+        <p id="statusText" class="status-text normal-text">
+          NORMAL
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>Kelembapan</span>
+          <strong id="humidity">74%</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Maks Hari Ini</span>
+          <strong id="maxTemp">34.2°C</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Jam WIB</span>
+          <strong id="clock">00:00:00</strong>
+        </div>
+
+        <div class="stat-box">
+          <span>Total Sensor</span>
+          <strong id="totalSensor">14</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHART ================= -->
+    <section class="chart-section glass">
+      <div class="section-header">
+        <h3>📈 Grafik Suhu Realtime Sigli</h3>
+      </div>
+      <canvas id="tempChart"></canvas>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section class="map-section glass">
+      <div class="section-header">
+        <h3>🗺️ Peta Monitoring Indonesia</h3>
+        <p class="map-subtitle">
+          Warna marker menunjukkan status suhu tiap wilayah.
+        </p>
+      </div>
+
+      <!-- Legend -->
+      <div class="map-legend">
+        <div class="legend-item">
+          <span class="legend-dot normal"></span>
+          <span>Normal (&lt; 31°C)</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot warning"></span>
+          <span>Warning (31°C - 34.9°C)</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-dot critical"></span>
+          <span>Critical (≥ 35°C)</span>
+        </div>
+      </div>
+
+      <!-- Map Container -->
+      <div id="map"></div>
+    </section>
+
+    <!-- ================= TOP 5 ================= -->
+    <section class="ranking-section glass">
+      <div class="section-header">
+        <h3>🏆 Top 5 Wilayah Terpanas</h3>
+      </div>
+      <div id="rankingList" class="ranking-list"></div>
+    </section>
+
+    <!-- ================= SENSOR GRID ================= -->
+    <section class="all-region-section">
+      <div class="section-header">
+        <h3>🌍 Monitoring Seluruh Indonesia</h3>
+      </div>
+
+      <div class="sensor-grid">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      © 2026 Alghazali | Temperature Monitoring Platform
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
